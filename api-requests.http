@@ -1,0 +1,57 @@
+### Works in IntelliJ IDEA HTTP Client and VS Code "REST Client" extension
+@base = http://localhost:8080/api
+
+### Application info
+GET {{base}}/info
+
+### Get all scenes
+GET {{base}}/scenes
+
+### Get scene by id
+GET {{base}}/scenes/1
+
+### Filter scenes by name (title)
+GET {{base}}/scenes?name=hello
+
+### Create a scene -> 201 Created
+POST {{base}}/scenes
+Content-Type: application/json
+
+{
+  "title": "REST demo",
+  "text": "Hello REST API",
+  "font": "MONO",
+  "fontSizePx": 48,
+  "colorFrom": "#ff0000",
+  "colorTo": "#00ff00",
+  "presetId": 1
+}
+
+### Update a scene -> 200 OK
+PUT {{base}}/scenes/1
+Content-Type: application/json
+
+{
+  "title": "Welcome (edited)",
+  "text": "Updated through REST",
+  "font": "PLAYFAIR",
+  "fontSizePx": 72,
+  "colorFrom": "#f9a8d4",
+  "colorTo": "#a78bfa",
+  "presetId": 1
+}
+
+### Delete a scene -> 204 No Content
+DELETE {{base}}/scenes/2
+
+### Error: scene does not exist -> 404 Not Found
+GET {{base}}/scenes/999
+
+### Error: invalid body -> 400 Bad Request
+POST {{base}}/scenes
+Content-Type: application/json
+
+{}
+
+### Statistics (added by partner via Pull Request)
+GET {{base}}/scenes/statistics

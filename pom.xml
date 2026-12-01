@@ -15,7 +15,7 @@
     <artifactId>motion-studio</artifactId>
     <version>1.0.0</version>
     <name>Motion Studio</name>
-    <description>Text animation studio - Spring Boot CRUD application (Laboratory 1 - Git Basics)</description>
+    <description>Text animation studio - Spring Boot CRUD application with REST API (First Java CRUD REST)</description>
 
     <properties>
         <java.version>21</java.version>

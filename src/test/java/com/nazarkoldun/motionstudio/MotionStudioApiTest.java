@@ -66,6 +66,42 @@ class MotionStudioApiTest {
     }
 
     @Test
+    void infoEndpointReturnsApplicationInfo() throws Exception {
+        mvc.perform(get("/api/info"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.studentId").value("79823"))
+                .andExpect(jsonPath("$.applicationName").value("Motion Studio"))
+                .andExpect(jsonPath("$.version").value("1.0.0"));
+    }
+
+    @Test
+    void scenesCanBeFilteredByName() throws Exception {
+        mvc.perform(get("/api/scenes").param("name", "hello"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].title").value("Hello World"));
+        mvc.perform(get("/api/scenes").param("name", "no-such-scene"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
+    void missingSceneAndBadIdReturnErrors() throws Exception {
+        mvc.perform(get("/api/scenes/{id}", 999999))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404));
+        mvc.perform(put("/api/scenes/{id}", 999999).contentType(MediaType.APPLICATION_JSON).content("""
+                        {"title":"X","text":"Y","font":"MONO","fontSizePx":40,
+                         "colorFrom":"#000000","colorTo":"#ffffff","presetId":1}"""))
+                .andExpect(status().isNotFound());
+        mvc.perform(get("/api/scenes/abc")).andExpect(status().isBadRequest());
+        mvc.perform(post("/api/scenes").contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors.title").exists());
+    }
+
+    @Test
     void invalidInputIsRejected() throws Exception {
         mvc.perform(post("/api/presets").contentType(MediaType.APPLICATION_JSON).content("""
                         {"name":"","effect":"WAVE","easing":"EASE","durationMs":5,

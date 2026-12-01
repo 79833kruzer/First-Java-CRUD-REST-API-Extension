@@ -30,11 +30,14 @@ public class SceneService {
         this.sessionManager = sessionManager;
     }
 
-    public List<Scene> findAll(String query) {
-        if (query == null || query.isBlank()) {
-            return scenes.findAllByOrderByUpdatedAtDesc();
+    public List<Scene> findAll(String query, String name) {
+        if (name != null && !name.isBlank()) {
+            return scenes.findByTitleContainingIgnoreCaseOrderByUpdatedAtDesc(name.trim());
         }
-        return scenes.search(query.trim());
+        if (query != null && !query.isBlank()) {
+            return scenes.search(query.trim());
+        }
+        return scenes.findAllByOrderByUpdatedAtDesc();
     }
 
     public Scene get(Long id) {

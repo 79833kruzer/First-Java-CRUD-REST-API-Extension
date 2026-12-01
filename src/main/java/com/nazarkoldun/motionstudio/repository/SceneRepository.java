@@ -12,6 +12,8 @@ public interface SceneRepository extends JpaRepository<Scene, Long> {
 
     List<Scene> findAllByOrderByUpdatedAtDesc();
 
+    List<Scene> findByTitleContainingIgnoreCaseOrderByUpdatedAtDesc(String name);
+
     @Query("""
             select s from Scene s
             where lower(s.title) like lower(concat('%', :q, '%'))

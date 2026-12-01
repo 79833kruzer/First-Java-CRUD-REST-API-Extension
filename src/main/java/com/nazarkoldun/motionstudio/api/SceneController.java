@@ -23,8 +23,9 @@ public class SceneController {
 
     @GetMapping
     public List<SceneResponse> list(@RequestParam(required = false) String q,
+                                    @RequestParam(required = false) String name,
                                     @RequestAttribute(SessionFilter.REQUEST_ATTRIBUTE) StudioSession session) {
-        return sceneService.findAll(q).stream().map(s -> SceneResponse.from(s, session)).toList();
+        return sceneService.findAll(q, name).stream().map(s -> SceneResponse.from(s, session)).toList();
     }
 
     @GetMapping("/{id}")

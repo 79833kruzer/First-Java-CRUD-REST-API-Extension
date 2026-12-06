@@ -95,4 +95,7 @@ public class SceneService {
     private static String normalizeColor(String hex) {
         return hex.toLowerCase(Locale.ROOT);
     }
+    public long count() {
+        return scenes.count();
+    }
 }

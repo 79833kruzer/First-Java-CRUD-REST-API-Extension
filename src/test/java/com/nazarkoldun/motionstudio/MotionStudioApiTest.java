@@ -114,4 +114,11 @@ class MotionStudioApiTest {
                          "delayMs":0,"staggerMs":50,"iterations":1}"""))
                 .andExpect(status().isConflict());
     }
+@Test
+    void statisticsReturnsSceneCount() throws Exception {
+        mvc.perform(get("/api/scenes/statistics"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalCustomers").isNumber())
+                .andExpect(jsonPath("$.contributorStudentId").value("79833"));
+    }
 }

@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import com.nazarkoldun.motionstudio.api.dto.StatisticsResponse;
+
 @RestController
 @RequestMapping("/api/scenes")
 public class SceneController {
@@ -63,5 +65,9 @@ public class SceneController {
     public SceneResponse like(@PathVariable Long id,
                               @RequestAttribute(SessionFilter.REQUEST_ATTRIBUTE) StudioSession session) {
         return SceneResponse.from(sceneService.toggleLike(id, session), session);
+    }
+    @GetMapping("/statistics")
+    public StatisticsResponse statistics() {
+        return new StatisticsResponse(sceneService.count(), "79833");
     }
 }
